@@ -1,0 +1,15 @@
+.gitattributes Datei im Stammverzeichnis des Projekts
+Schließt alle nativen Runner-Dateien von der Spracherkennung aus.
+Dadurch erkennt GitHub die Hauptsprache korrekt als Dart (Flutter).
+/android/** linguist-language=Java
+/ios/** linguist-language=Swift
+/linux/** linguist-vendored
+/macos/** linguist-vendored
+/windows/** linguist-vendored
+/web/** linguist-vendored
+
+Oder einfacher: Schließe alle nativen Ordner komplett aus der Zählung aus:
+filter=lfs diff=lfs merge=lfs -text
+
+Manuell spezifische Sprachen setzen:
+*.dart linguist-language=Dart
