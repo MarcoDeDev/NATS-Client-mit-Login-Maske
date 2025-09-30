@@ -1,5 +1,6 @@
 // lib/nats_service.dart
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show File;
 import 'package:flutter/services.dart' show rootBundle;
@@ -49,6 +50,9 @@ class NatsService {
     // Schließe alte Verbindung vor dem Neuaufbau
     await close();
 
+    final completer = Completer<void>();
+
+
     // Lokale Handler für den initialen Aufruf
     if (onMessage != null) _onMessage = onMessage;
     if (onStatusChange != null) _onStatusChange = onStatusChange;
@@ -91,6 +95,10 @@ class NatsService {
             _connected = true;
             onStatusChange?.call(status);
 
+            if (!completer.isCompleted) {
+              completer.complete();
+            }
+
           } else if (status == Status.SOCKET_CLOSED ||
               status == Status.RECONNECTING ||
               status == Status.STALE_CONNECTION ||
@@ -98,6 +106,11 @@ class NatsService {
             _connected = false;
 
             onStatusChange?.call(status);
+
+            if (!completer.isCompleted) {
+              completer.completeError(
+                  Exception('NATS Verbindung fehlgeschlagen: $status'));
+            }
 
           } else {
             // Ping/Pong/OK etc. ignorieren
@@ -115,10 +128,9 @@ class NatsService {
           print('Fehler beim Decodieren der Nachricht: $e');
         }
       });
-      // Initialer Status-Call bei erfolgreicher Verbindung
-      if (_connected) {
-        _onStatusChange?.call(Status.CONNECT);
-      }
+
+      // wartet, bis CONNECT oder ERROR vom Server zurückkommt
+      await completer.future;
 
     } catch (e) {
       _connected = false;
