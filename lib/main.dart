@@ -34,14 +34,18 @@ class _AuthWrapperState extends State<AuthWrapper> {
   @override
   void initState() {
     super.initState();
-    // Prüfe beim Start, ob bereits eine Verbindung besteht (z.B. nach App-Resume,
-    // obwohl wir hier keine Token-Speicherung implementiert haben)
-    // Zur Vereinfachung gehen wir direkt zum Login-Screen
   }
 
   void _handleLoginSuccess() {
     setState(() {
       _loggedIn = true;
+    });
+  }
+
+  void _handleLogout() {
+    _natsService.close();
+    setState(() {
+      _loggedIn = false;
     });
   }
 
@@ -54,10 +58,13 @@ class _AuthWrapperState extends State<AuthWrapper> {
   @override
   Widget build(BuildContext context) {
     return _loggedIn
-        ? MainScreen(natsService: _natsService)
-        : LoginScreen(
-      natsService: _natsService,
-      onLoginSuccess: _handleLoginSuccess,
-    );
+      ? MainScreen(
+            natsService: _natsService,
+            onLogout: _handleLogout,
+        )
+      : LoginScreen(
+            natsService: _natsService,
+            onLoginSuccess: _handleLoginSuccess,
+        );
   }
 }

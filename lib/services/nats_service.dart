@@ -32,7 +32,7 @@ class NatsService {
     _onStatusChange = handler;
   }
 
-  // Entfert alle Handler
+  // Entfernt alle Handler
   void removeHandlers() {
     _onMessage = null;
     _onStatusChange = null;

@@ -34,6 +34,7 @@ class _LoginScreenState extends State<LoginScreen>{
     });
 
     try {
+
       // 1. Datei auswählen
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.any,
@@ -77,7 +78,6 @@ class _LoginScreenState extends State<LoginScreen>{
         onStatusChange: (_) {}, // Status wird implizit durch den Login-Erfolg gehandhabt
       );
 
-
       // 3. Erfolg: Weiterleiten zum MainScreen
       if (widget.natsService.isConnected) {
         widget.onLoginSuccess();
@@ -109,7 +109,7 @@ class _LoginScreenState extends State<LoginScreen>{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('NATS Creds Anmeldung')),
+      appBar: AppBar(title: const Text('Login')),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24.0),

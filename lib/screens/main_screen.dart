@@ -6,8 +6,13 @@ import '../services/nats_service.dart';
 
 class MainScreen extends StatefulWidget {
   final NatsService natsService;
+  final VoidCallback onLogout;
 
-  const MainScreen({super.key, required this.natsService});
+  const MainScreen({
+    super.key,
+    required this.natsService,
+    required this.onLogout,
+  });
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -99,6 +104,20 @@ class _MainScreenState extends State<MainScreen> {
                     ListTile(title: Text(_messages[index])),
               ),
             ),
+
+            // Abmelden Button
+            const SizedBox(height: 10), // Abstand zur Liste
+            SizedBox(
+              width: 120,
+              child: ElevatedButton(
+                onPressed: widget.onLogout,
+                child: const Text('Abmelden'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blueGrey,
+                  foregroundColor: Colors.white,
+                ),
+              ),
+            )
           ],
         ),
       ),
